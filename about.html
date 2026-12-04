@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en-us">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>About - Fashion Watch</title>
+	<meta name="description" content="What Fashion Watch is, where its data comes from and how to read it.">
+
+	<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+	<link href="static/common.css" rel="stylesheet">
+	<link href="static/fashion-watch.css" rel="stylesheet">
+	<script>document.documentElement.classList.remove('no-js');</script>
+</head>
+<body class="">
+<a href="#title" class="skip-link">Skip to content</a>
+<header class="header">
+	<div class="header__title-wrapper">
+		<a class="site-title-link text-link" href="index.html">
+			Fashion Watch
+		</a>
+	</div>
+	<button class="mobile-nav-toggle" aria-controls="primary-navigation" aria-expanded="false">
+		<span class="sr-only">Menu</span>
+	</button>
+	<nav class="top-nav-bar" data-visible="false">
+		<ul id="primary-navigation" class="primary-navigation">
+			<li>
+				<a href="all-incidents.html" class="text-link ">
+					Incidents Database
+					<span>Go to the page →</span>
+				</a>
+			</li>
+			<li>
+				<a href="metrics.html" class="text-link ">
+					Metrics
+					<span>Go to the page →</span>
+				</a>
+			</li>
+			<li>
+				<a href="about.html" class="text-link ">
+					About
+					<span>Go to the page →</span>
+				</a>
+			</li>
+		</ul>
+	</nav>
+</header>
+
+<main class="fw-prose">
+	<h1 class="page-title" id="title">About</h1>
+
+	<p class="fw-prose__lede">Fashion Watch documents sexual assault, harassment and exploitation in the fashion industry: in modeling agencies, on photo shoots, in fashion houses and at retail brands.</p>
+
+	<h2>What is on this site</h2>
+	<p><strong>Research cases.</strong> Cases the team collected by hand from news coverage and court records. Each one names who is alleged to have done what, where the case stands, and links to its sources. They are the first tab of the <a href="all-incidents.html">Incidents Database</a> and the Featured Incidents on the homepage.</p>
+	<p><strong>News incidents.</strong> News stories about abuse involving fashion workers, found automatically in headlines published since September 2019. Stories about the same event are grouped into one incident. They are the second tab of the Incidents Database.</p>
+	<p><strong>Metrics.</strong> Counts and charts drawn from both, on the <a href="metrics.html">Metrics</a> page, with the sources behind every number listed at the bottom.</p>
+
+	<h2>How to read it</h2>
+	<p>An allegation is not a finding of guilt. Every research case shows where it stands, from "Allegation only" to "Convicted", and we use the wording of the coverage or the court record.</p>
+	<p>News incidents are chosen from headlines against a written set of rules. They have not been reviewed one by one, so a headline can be grouped or labelled wrongly. The place shown for a news incident is a place the stories mention, which is not always where it happened.</p>
+
+	<h2>What we publish and what we hold back</h2>
+	<p>We publish a research case only when it has at least one linked public source and we could verify it, fully or in part, in coverage. Each case says which. Allegations we could not verify, including ones made in anonymous social media posts, are kept by the team and not shown here.</p>
+
+	<h2>Who we are</h2>
+	<p>Fashion Watch is an independent research project built by a student team at BU Spark!, Boston University. It is a demonstration and a work in progress.</p>
+
+	<h2>Corrections and contact</h2>
+	<p>If something here is wrong, out of date or missing, tell us and we will check it: <a href="mailto:fashionwatchtracker@proton.me">fashionwatchtracker@proton.me</a>.</p>
+</main>
+
+<footer>
+	<section class="footer-info">
+		<div class="footer-info--inner">
+			<div class="footer-info__body">
+				<p>Fashion Watch is an independent research project documenting sexual assault, harassment and exploitation in the fashion industry.</p>
+				<p>Site design and stylesheet adapted from the U.S. Press Freedom Tracker by Freedom of the Press Foundation, used under the GNU AGPL 3.0. Fashion Watch is not affiliated with or endorsed by the Tracker.</p>
+			</div>
+			<nav class="footer-info__nav" aria-label="Footer links">
+				<ul class="footer-info__nav-list">
+					<li class="footer-info__nav-item ">
+						<a class="footer-info__nav-link" href="about.html">
+							About
+						</a>
+					</li>
+					<li class="footer-info__nav-item ">
+						<a class="footer-info__nav-link" href="mailto:fashionwatchtracker@proton.me">
+							Contact: fashionwatchtracker@proton.me
+						</a>
+					</li>
+					<li class="footer-info__nav-item ">
+						<a class="footer-info__nav-link" href="https://github.com/cjcarp27/fashion-watch-public">
+							Source code
+						</a>
+					</li>
+				</ul>
+			</nav>
+		</div>
+	</section>
+</footer>
+<script>
+(function () {
+	var toggle = document.querySelector('.mobile-nav-toggle'), nav = document.querySelector('.top-nav-bar');
+	if (toggle && nav) toggle.addEventListener('click', function () {
+		var open = nav.getAttribute('data-visible') === 'true';
+		nav.setAttribute('data-visible', String(!open)); toggle.setAttribute('aria-expanded', String(!open));
+	});
+})();
+</script>
+</body>
+</html>

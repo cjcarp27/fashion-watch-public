@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en-us">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Incidents Database - Fashion Watch</title>
+	<meta name="description" content="Fashion Watch is a database of sexual assault, harassment and exploitation incidents in the fashion industry, covering modeling agencies, photographers, designers, fashion houses and retail brands.">
+
+	<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+	<link href="static/common.css" rel="stylesheet">
+	<link href="static/fashion-watch.css" rel="stylesheet">
+	<script>document.documentElement.classList.remove('no-js');</script>
+</head>
+<body class="">
+<a href="#title" class="skip-link">Skip to content</a>
+<header class="header">
+	<div class="header__title-wrapper">
+		<a class="site-title-link text-link" href="index.html">
+			Fashion Watch
+		</a>
+	</div>
+	<button class="mobile-nav-toggle" aria-controls="primary-navigation" aria-expanded="false">
+		<span class="sr-only">Menu</span>
+	</button>
+	<nav class="top-nav-bar" data-visible="false">
+		<ul id="primary-navigation" class="primary-navigation">
+			<li>
+				<a href="all-incidents.html" class="text-link ">
+					Incidents Database
+					<span>Go to the page →</span>
+				</a>
+			</li>
+			<li>
+				<a href="metrics.html" class="text-link ">
+					Metrics
+					<span>Go to the page →</span>
+				</a>
+			</li>
+			<li>
+				<a href="about.html" class="text-link ">
+					About
+					<span>Go to the page →</span>
+				</a>
+			</li>
+		</ul>
+	</nav>
+</header>
+
+<main>
+	<h1 class="page-title" id="title">Incidents Database</h1>
+	<nav class="fw-tabs" aria-label="Data source">
+		<a class="fw-tab" id="tab-research" href="all-incidents.html">Fashion Watch research</a>
+		<a class="fw-tab" id="tab-news" href="all-incidents.html?source=news">News headlines</a>
+	</nav>
+
+	<div id="research-view" hidden>
+		<div class="fw-research">
+			<p class="fw-note">Cases collected and checked by hand by the Fashion Watch team, each with the court record and sources we found. An allegation is not a finding of guilt. Cases are listed by where they stand, from convictions to allegations. Click a case to open its full profile.</p>
+			<form class="fw-research__controls" id="research-form">
+				<label class="sr-only" for="research-search">Search the cases</label>
+				<input id="research-search" class="text-field--search-bar" type="search" placeholder="Search names, companies, places, allegations" spellcheck="false" autocomplete="off">
+				<select class="fw-filter-input" id="research-status" aria-label="Status"></select>
+				<select class="fw-filter-input" id="research-verify" aria-label="Verification"></select>
+				<select class="fw-filter-input" id="research-company" aria-label="Company"></select>
+			</form>
+			<p class="paragraph-subtitle" id="research-count">Loading cases…</p>
+			<div id="research-results"></div>
+			<p class="fw-research__more"><button class="btn btn-secondary" id="research-more" hidden>Load more cases</button></p>
+		</div>
+	</div>
+
+	<div id="news-view" hidden>
+	<button class="mobile-filter-toggle" aria-controls="database-filters" aria-expanded="false">Filters</button>
+
+	<section class="incident-index__search-area">
+		<div class="incident-index__search-bar">
+			<div class="search-bar">
+				<form class="search-form" id="search-form">
+					<label for="primary-search-bar" class="sr-only">Search incidents by headline</label>
+					<input id="primary-search-bar" placeholder="Search incident headlines" spellcheck="false" autocomplete="off" class="text-field--search-bar" type="search" name="search">
+					<button type="submit" class="btn btn-ghost search-button" value="Search">Search</button>
+				</form>
+			</div>
+		</div>
+	</section>
+
+	<section class="incident-index__body">
+		<div id="database-filters" class="incident-index__filters" data-visible="false">
+			<div class="incident-index__filters-wrapper">
+				<section class="filters__form" aria-labelledby="filter-sidebar-heading">
+					<div class="filters__form--header">
+						<h2 class="filter__heading" id="filter-sidebar-heading">Filters</h2>
+						<a class="btn btn-ghost" href="all-incidents.html?source=news">Clear All</a>
+					</div>
+					<details class="filters__group filters__form--category" open>
+						<summary class="filters__form-summary"><h3 class="filter__heading">Category</h3></summary>
+						<div class="filters__form--fieldset" id="category-filters"></div>
+					</details>
+					<details class="filters__group" open>
+						<summary class="filters__form-summary"><h3 class="filter__heading">First reported</h3></summary>
+						<div class="filters__form--fieldset fw-filter-fields">
+							<label class="filters__field-label" for="filter-from">From</label>
+							<input class="fw-filter-input" type="date" id="filter-from" min="2019-09-01">
+							<label class="filters__field-label" for="filter-to">To</label>
+							<input class="fw-filter-input" type="date" id="filter-to" min="2019-09-01">
+						</div>
+					</details>
+					<details class="filters__group" open>
+						<summary class="filters__form-summary"><h3 class="filter__heading">Country mentioned</h3></summary>
+						<div class="filters__form--fieldset fw-filter-fields">
+							<label class="sr-only" for="filter-country">Country mentioned</label>
+							<select class="fw-filter-input" id="filter-country"></select>
+						</div>
+					</details>
+				</section>
+			</div>
+		</div>
+
+		<div class="incident-index__body-header">
+			<div class="incident-index__body-header-controls">
+				<p class="paragraph-subtitle" id="result-count">Loading incidents…</p>
+				<label class="fw-sort">Sort by
+					<select id="sort-select" class="fw-filter-input">
+						<option value="newest">Newest first</option>
+						<option value="oldest">Oldest first</option>
+						<option value="outlets">Most widely reported</option>
+					</select>
+				</label>
+			</div>
+			<p class="fw-note">News stories collected automatically from headlines and not yet reviewed. Each incident links to the original article; open it to see every outlet that carried the story.</p>
+			<div class="incident-index__column-header incident-index__column-header--incident">Incident</div>
+			<div class="incident-index__column-header incident-index__column-header--incident-details">Incident Details</div>
+			<div class="incident-index__column-header incident-index__column-header--category-details">Categories</div>
+		</div>
+
+		<div class="incident-index__results" id="results"></div>
+
+		<div class="incident-index__pagination">
+			<button class="btn btn-secondary" id="load-more" hidden>Load more incidents</button>
+		</div>
+	</section>
+	</div>
+</main>
+
+<footer>
+	<section class="footer-info">
+		<div class="footer-info--inner">
+			<div class="footer-info__body">
+				<p>Fashion Watch is an independent research project documenting sexual assault, harassment and exploitation in the fashion industry.</p>
+				<p>Site design and stylesheet adapted from the U.S. Press Freedom Tracker by Freedom of the Press Foundation, used under the GNU AGPL 3.0. Fashion Watch is not affiliated with or endorsed by the Tracker.</p>
+			</div>
+			<nav class="footer-info__nav" aria-label="Footer links">
+				<ul class="footer-info__nav-list">
+					<li class="footer-info__nav-item ">
+						<a class="footer-info__nav-link" href="about.html">
+							About
+						</a>
+					</li>
+					<li class="footer-info__nav-item ">
+						<a class="footer-info__nav-link" href="mailto:fashionwatchtracker@proton.me">
+							Contact: fashionwatchtracker@proton.me
+						</a>
+					</li>
+					<li class="footer-info__nav-item ">
+						<a class="footer-info__nav-link" href="https://github.com/cjcarp27/fashion-watch-public">
+							Source code
+						</a>
+					</li>
+				</ul>
+			</nav>
+		</div>
+	</section>
+</footer>
+
+<script>
+(function () {
+	// Mobile nav toggle
+	var toggle = document.querySelector('.mobile-nav-toggle');
+	var nav = document.querySelector('.top-nav-bar');
+	if (toggle && nav) {
+		toggle.addEventListener('click', function () {
+			var open = nav.getAttribute('data-visible') === 'true';
+			nav.setAttribute('data-visible', open ? 'false' : 'true');
+			toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+		});
+	}
+
+	// Collapsible incident cards (Recent Incidents)
+	document.querySelectorAll('.incident-card-collapsible__toggle-button').forEach(function (btn) {
+		btn.addEventListener('click', function () {
+			var card = btn.closest('.incident-card-collapsible');
+			var isClosed = card.classList.contains('closed');
+			card.classList.toggle('closed', !isClosed);
+			card.classList.toggle('open', isClosed);
+			btn.setAttribute('aria-expanded', isClosed ? 'true' : 'false');
+			btn.querySelector('.incident-card-collapsible__toggle-button-text').textContent = isClosed ? 'Show Less' : 'Show More';
+		});
+	});
+
+	// Carousel scroll buttons
+	document.querySelectorAll('.article-carousel__scroller').forEach(function (scroller) {
+		var list = document.getElementById(scroller.getAttribute('data-articles'));
+		if (!list) return;
+		var prev = scroller.querySelector('.article-carousel__scroller--button-prev');
+		var next = scroller.querySelector('.article-carousel__scroller--button-next');
+		function update() {
+			prev.disabled = list.scrollLeft <= 0;
+			next.disabled = list.scrollLeft + list.clientWidth >= list.scrollWidth - 1;
+		}
+		prev.addEventListener('click', function () { list.scrollBy({ left: -list.clientWidth, behavior: 'smooth' }); });
+		next.addEventListener('click', function () { list.scrollBy({ left: list.clientWidth, behavior: 'smooth' }); });
+		list.addEventListener('scroll', update);
+		window.addEventListener('resize', update);
+		update();
+	});
+
+	// Chart filter buttons (visual state only until BigQuery is wired up)
+	document.querySelectorAll('.hp-filter-row').forEach(function (row) {
+		row.querySelectorAll('.btn-bordered[aria-pressed]').forEach(function (btn) {
+			btn.addEventListener('click', function () {
+				row.querySelectorAll('.btn-bordered[aria-pressed]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+				btn.setAttribute('aria-pressed', 'true');
+			});
+		});
+	});
+})();
+</script>
+<script src="static/research.js"></script>
+<script>
+(function () {
+	// The news tab is open when asked for, or when the address carries one of its filters
+	// (links from the homepage charts, category tags and the network page).
+	var address = new URLSearchParams(location.search);
+	var news = address.get('source') === 'news' || ['category', 'search', 'from', 'to', 'country', 'node', 'sort'].some(function (k) { return address.has(k); });
+	document.getElementById(news ? 'tab-news' : 'tab-research').setAttribute('aria-current', 'page');
+	document.getElementById(news ? 'news-view' : 'research-view').hidden = false;
+	if (news) {
+		var s = document.createElement('script');
+		s.src = 'static/database.js';
+		document.body.append(s);
+	} else {
+		window.FWResearch.database(document.getElementById('research-view'));
+	}
+})();
+</script>
+</body>
+</html>

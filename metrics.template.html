@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metrics - Fashion Watch</title>
+<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+<link href="static/common.css" rel="stylesheet">
+<link href="static/fashion-watch.css" rel="stylesheet">
+<style>
+.st{max-width:1200px;margin:0 auto;padding:0 32px 4rem;font-family:var(--font-base)}
+@media (max-width:700px){.st{padding:0 16px 3rem}}
+.st h1.page-title{padding-left:0;padding-right:0;font-size:clamp(2rem,7vw,5rem)}
+.st-lede{max-width:70ch;font-size:1.125rem;margin:0 0 2rem}
+.st h2{font-size:2rem;font-weight:500;margin:3.5rem 0 .5rem;padding-top:1.5rem;border-top:2px solid #000}
+.st-sub{margin:0 0 1.5rem;max-width:75ch;color:#333}
+.st-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;align-items:stretch}
+.st-wide,.st-grid>.st-chart:last-child:nth-child(odd){grid-column:1/-1}
+.st-chart{border:2px solid #000;padding:1.5rem 1.75rem 1.75rem;min-width:0}
+.st-chart h3{font-size:1.375rem;font-weight:700;line-height:1.2;margin:0 0 1.125rem}
+.st-chart p.note{margin:-.75rem 0 1.25rem;font-size:.9375rem;line-height:1.45;color:#555;max-width:62ch}
+.hb{display:flex;flex-direction:column;gap:.625rem;max-width:56rem}
+.hb-row{display:grid;grid-template-columns:minmax(7rem,34%) minmax(0,1fr);align-items:center;gap:.875rem;font-size:1rem}
+.hb-label{line-height:1.25;overflow-wrap:anywhere}
+.hb-track{display:flex;align-items:center;gap:.625rem}
+.hb-fill{display:block;height:28px;min-width:3px;background:#000;border-radius:0 4px 4px 0}
+.hb-val{font-variant-numeric:tabular-nums;font-weight:700}
+.hb-row:hover .hb-fill{background:#757575}
+.cols{display:flex;align-items:flex-end;gap:8px;height:280px;border-bottom:2px solid #000;padding-top:1.75rem}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
+.col i{display:block;width:100%;max-width:72px;background:#000;border-radius:4px 4px 0 0;min-height:2px}
+.col em{font-style:normal;font-size:.9375rem;font-weight:700;font-variant-numeric:tabular-nums;margin-bottom:4px}
+.col:hover i{background:#757575}
+.col-x{display:flex;gap:8px;margin-top:.5rem}
+.col-x span{flex:1;text-align:center;font-size:.875rem;color:#333}
+/* phones and narrow windows: one column, read top to bottom */
+@media (max-width:860px){
+	.st-grid{grid-template-columns:minmax(0,1fr);gap:1rem}
+	.st-chart{padding:1.125rem 1rem 1.25rem}
+	.st-chart h3{font-size:1.1875rem}
+	.hb-row{grid-template-columns:minmax(0,1fr);gap:.25rem;font-size:.9375rem}
+	.hb-fill{height:22px}
+	.cols{height:200px;gap:4px}.col-x{gap:4px}
+	.col em,.col-x span{font-size:.75rem}
+	.st h2{font-size:1.625rem;margin-top:2.5rem}
+}
+.tip{position:fixed;z-index:10;pointer-events:none;background:#000;color:#fff;font-size:.8125rem;padding:.375rem .625rem;white-space:nowrap}
+.st-foot{margin-top:3rem;font-size:.8125rem;color:#555;max-width:80ch;line-height:1.5}
+.st-src{border-collapse:collapse;width:100%;font-size:.875rem;line-height:1.4}
+.st-src th,.st-src td{text-align:left;vertical-align:top;padding:.625rem 1.25rem .625rem 0;border-bottom:1px solid #d0d0d0}
+.st-src th{font-weight:700;border-bottom:2px solid #000}
+.st-src td:first-child{font-weight:700;min-width:9rem}
+@media (max-width:700px){.st-src,.st-src tbody,.st-src tr,.st-src td{display:block}.st-src thead{display:none}.st-src td{border:0;padding:.125rem 0}.st-src tr{border-bottom:1px solid #d0d0d0;padding:.625rem 0}}
+</style>
+</head>
+<body class="">
+<a href="#title" class="skip-link">Skip to content</a>
+<header class="header">
+	<div class="header__title-wrapper">
+		<a class="site-title-link text-link" href="index.html">
+			Fashion Watch
+		</a>
+	</div>
+	<button class="mobile-nav-toggle" aria-controls="primary-navigation" aria-expanded="false">
+		<span class="sr-only">Menu</span>
+	</button>
+	<nav class="top-nav-bar" data-visible="false">
+		<ul id="primary-navigation" class="primary-navigation">
+			<li>
+				<a href="all-incidents.html" class="text-link ">
+					Incidents Database
+					<span>Go to the page →</span>
+				</a>
+			</li>
+			<li>
+				<a href="metrics.html" class="text-link ">
+					Metrics
+					<span>Go to the page →</span>
+				</a>
+			</li>
+			<li>
+				<a href="about.html" class="text-link ">
+					About
+					<span>Go to the page →</span>
+				</a>
+			</li>
+		</ul>
+	</nav>
+</header>
+
+<main class="st">
+	<h1 class="page-title" id="title">Metrics</h1>
+	<p class="st-lede">What Fashion Watch holds today: abuse reported in the news, our own hand-collected cases, the shape of the modeling industry, and how agencies show up in the Epstein files. A snapshot built <span id="built"></span>.</p>
+	<div class="fw-tiles" id="tiles"></div>
+
+	<h2>Incidents reported in the news</h2>
+	<p class="st-sub">News stories about abuse involving fashion workers, found in GDELT headlines since September 2019. Similar headlines are grouped into one incident. An incident is "tied to the industry" when the headline connects the harm to fashion work itself: the accused acted through an industry role, it happened on the job, or a modelling offer was the lure.</p>
+	<div class="st-grid">
+		<section class="st-chart"><h3>Incidents by year</h3><p class="note" id="year-note"></p><div id="c-year"></div></section>
+		<section class="st-chart"><h3>How fashion is involved</h3><p class="note" id="link-note"></p><div id="c-link"></div></section>
+		<section class="st-chart"><h3>Type of incident</h3><p class="note">From words in the headline. One incident can have several types.</p><div id="c-category"></div></section>
+		<section class="st-chart st-wide"><h3>Where incidents are reported</h3><p class="note" id="map-note"></p><div id="c-map"></div></section>
+		<section class="st-chart"><h3>Top countries mentioned</h3><div id="c-country"></div></section>
+		<section class="st-chart"><h3>How far the story travelled</h3><p class="note">Reach of the outlet that ran it first.</p><div id="c-reach"></div></section>
+		<section class="st-chart"><h3>How many outlets carried each incident</h3><p class="note">Most incidents are reported by a single outlet and never picked up elsewhere.</p><div id="c-outlets"></div></section>
+		<section class="st-chart"><h3>Outlets that reported the most stories</h3><p class="note" id="outlet-note"></p><div id="c-top-outlets"></div></section>
+	</div>
+
+	<h2>Our own research cases</h2>
+	<p class="st-sub">Cases collected and checked by hand by the team, with court records and sources where we found them.</p>
+	<p class="st-sub" id="c-held"></p>
+	<div class="st-grid">
+		<section class="st-chart"><h3>Where each case stands</h3><div id="c-status"></div></section>
+		<section class="st-chart"><h3>Patterns across the cases</h3><p class="note">A case can count in several rows.</p><div id="c-patterns"></div></section>
+		<section class="st-chart"><h3>Brands and agencies with the most cases</h3><p class="note">Named companies only. Freelance, unaffiliated and unnamed cases are left out here.</p><div id="c-company"></div></section>
+		<section class="st-chart"><h3>Where the abuse is alleged to have happened</h3><p class="note">Our target cities are New York, Los Angeles and Miami. Many cases are elsewhere or have no stated place.</p><div id="c-jur"></div></section>
+	</div>
+
+	<h2>The shape of the modeling industry</h2>
+	<p class="st-sub">From a public model directory: agencies and the models on their rosters. This is the setting the incidents happen in, not a count of abuse. Models are counted, never named.</p>
+	<div class="st-grid">
+		<section class="st-chart"><h3>Where the agencies are</h3><p class="note" id="agency-note"></p><div id="c-agency-country"></div></section>
+		<section class="st-chart"><h3>Where the models come from</h3><p class="note" id="nat-note"></p><div id="c-nationality"></div></section>
+		<section class="st-chart"><h3>How many agencies represent one model</h3><p class="note">Models on a current roster. Most are signed to several agencies in different cities at once.</p><div id="c-model-agencies"></div></section>
+	</div>
+
+	<h2>Agencies and the Epstein files</h2>
+	<p class="st-sub">We searched every agency name and email domain in the directory against about 2.9 million pages of the DOJ-files compilation. An agency "named in the files" means its name or email domain appears in a document, which is a mention and not a relationship, and none of those matches have been reviewed.</p>
+	<div class="st-grid">
+		<section class="st-chart"><h3>Agencies named in the most documents</h3><p class="note">Documents that name the agency, among the profiled agencies.</p><div id="c-top"></div></section>
+		<section class="st-chart"><h3>What kind of documents name them</h3><p class="note">Across all profiled agencies. A document can fall in one type only.</p><div id="c-types"></div></section>
+	</div>
+
+	<h2>Data sources</h2>
+	<p class="st-sub">Where every number on this page comes from.</p>
+	<table class="st-src"><thead><tr><th>Source</th><th>What it is</th><th>What we use it for</th></tr></thead><tbody id="sources"></tbody></table>
+	<p class="st-foot">Counts of models are never names. The news incidents and the agency matches have not been reviewed case by case.</p>
+</main>
+
+<footer>
+	<section class="footer-info">
+		<div class="footer-info--inner">
+			<div class="footer-info__body">
+				<p>Fashion Watch is an independent research project documenting sexual assault, harassment and exploitation in the fashion industry.</p>
+				<p>Site design and stylesheet adapted from the U.S. Press Freedom Tracker by Freedom of the Press Foundation, used under the GNU AGPL 3.0. Fashion Watch is not affiliated with or endorsed by the Tracker.</p>
+			</div>
+			<nav class="footer-info__nav" aria-label="Footer links">
+				<ul class="footer-info__nav-list">
+					<li class="footer-info__nav-item ">
+						<a class="footer-info__nav-link" href="about.html">
+							About
+						</a>
+					</li>
+					<li class="footer-info__nav-item ">
+						<a class="footer-info__nav-link" href="mailto:fashionwatchtracker@proton.me">
+							Contact: fashionwatchtracker@proton.me
+						</a>
+					</li>
+					<li class="footer-info__nav-item ">
+						<a class="footer-info__nav-link" href="https://github.com/cjcarp27/fashion-watch-public">
+							Source code
+						</a>
+					</li>
+				</ul>
+			</nav>
+		</div>
+	</section>
+</footer>
+<div class="tip" id="tip" hidden></div>
+<script src="static/worldmap.js"></script>
+<script>
+var D = /*DATA*/null, WORLD = /*WORLD*/null;
+var $ = function (id) { return document.getElementById(id); };
+var fmt = function (n) { return Number(n).toLocaleString('en-US'); };
+var CAT = { sexual_assault: 'Sexual assault', criminal_charge: 'Criminal charge', other_abuse: 'Other abuse', sexual_harassment: 'Sexual harassment',
+	civil_lawsuit: 'Civil lawsuit', minor: 'Abuse of a minor', other_incident: 'Other incident', trafficking: 'Trafficking / exploitation', labor_abuse: 'Labor abuse' };
+var LINK = { victim: 'A fashion worker is the victim', accused: 'A fashion figure or company is accused', both: 'Both: accused and victim are in fashion', lure: 'A modelling job was used as the lure' };
+var REACH = { national: 'National outlet', other: 'Other', local: 'Local outlet', international: 'International outlet', aggregator: 'News aggregator' };
+var TYPES = { named_email: 'Emails', named_legal: 'Legal documents', named_financial: 'Financial records', named_record: 'Other records', named_news: 'News clippings', named_other: 'Other' };
+function el(t, a, kids) { var n = document.createElement(t); Object.keys(a || {}).forEach(function (k) { n.setAttribute(k, a[k]); }); (kids || []).forEach(function (c) { if (c != null) n.append(c); }); return n; }
+var tip = $('tip');
+function tipOn(node, text) {
+	node.addEventListener('mousemove', function (e) { tip.hidden = false; tip.textContent = text; tip.style.left = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; });
+	node.addEventListener('mouseleave', function () { tip.hidden = true; });
+}
+// horizontal bars: items = [[label, value]]
+function hbars(id, items, unit) {
+	var box = $(id), max = Math.max.apply(null, items.map(function (i) { return i[1]; })) || 1;
+	box.append(el('div', { class: 'hb' }, items.map(function (i) {
+		var row = el('div', { class: 'hb-row' }, [el('span', { class: 'hb-label' }, [i[0]]), el('span', { class: 'hb-track' }, [
+			el('span', { class: 'hb-fill', style: 'width:' + (i[1] / max * 100 * .85) + '%' }), el('span', { class: 'hb-val' }, [fmt(i[1])])])]);
+		tipOn(row, i[0] + ': ' + fmt(i[1]) + (unit ? ' ' + unit : ''));
+		return row;
+	})));
+}
+function columns(id, items, unit) {
+	var box = $(id), max = Math.max.apply(null, items.map(function (i) { return i[1]; })) || 1;
+	box.append(el('div', { class: 'cols' }, items.map(function (i) {
+		var col = el('div', { class: 'col' }, [el('em', {}, [fmt(i[1])]), el('i', { style: 'height:' + (i[1] / max * 85) + '%' })]);
+		tipOn(col, i[0] + ': ' + fmt(i[1]) + ' ' + unit);
+		return col;
+	})));
+	box.append(el('div', { class: 'col-x' }, items.map(function (i) { return el('span', {}, [i[0]]); })));
+}
+
+// ---- headline tiles
+var inc = D.incidents;
+$('tiles').append.apply($('tiles'), D.tiles.map(function (t) { return el('div', { class: 'fw-tile' }, [el('b', {}, [t[0]]), el('span', {}, [t[1]]), el('small', {}, [t[2]])]); }));
+$('built').textContent = new Date(D.built + 'T00:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+// ---- incidents
+var thisYear = D.by_year[D.by_year.length - 1].year;
+columns('c-year', D.by_year.map(function (y) { return [String(y.year) + (y.year === thisYear ? '*' : ''), y.n]; }), 'incidents');
+$('year-note').textContent = 'Headlines start in September 2019, so 2019 is a partial year. *' + thisYear + ' runs to ' + inc.last.slice(0, 7) + '.';
+hbars('c-category', D.by_category.filter(function (c) { return c.category !== 'industry_tied'; }).map(function (c) { return [CAT[c.category] || c.category, c.n]; }), 'incidents');
+hbars('c-country', D.by_country.filter(function (c) { return c.country; }).slice(0, 10).map(function (c) { return [c.country, c.n]; }), 'incidents');
+hbars('c-link', D.by_link.map(function (c) { return [LINK[c.link] || c.link, c.n]; }), 'stories');
+$('link-note').textContent = 'From the label given to each of the ' + fmt(D.stories) + ' distinct stories behind the incidents.';
+hbars('c-outlets', D.by_outlets.map(function (c) { return [c.bucket, c.n]; }), 'incidents');
+hbars('c-top-outlets', D.top_outlets.map(function (c) { return [c.domain, c.n]; }), 'stories');
+$('outlet-note').textContent = fmt(D.outlets) + ' outlets carried at least one story. Yahoo, MSN, AOL and Biztoc republish other outlets\' stories.';
+hbars('c-reach', D.by_reach.map(function (c) { return [REACH[c.lead_reach] || c.lead_reach, c.n]; }), 'incidents');
+
+// map (static/worldmap.js)
+var counts = {}, none = 0;
+D.by_country.forEach(function (c) { if (c.country) counts[c.country] = c.n; else none += c.n; });
+FWMap($('c-map'), WORLD, counts, tipOn);
+$('map-note').textContent = 'Shaded by the country GDELT found most often in the stories. This is a place mentioned, not necessarily where it happened. ' + fmt(none) + ' incidents mention no country' + '.';
+
+// ---- cases
+document.getElementById('c-held').textContent = 'These charts count the ' + fmt(D.cases.n) + ' published cases. The team has collected ' +
+	fmt(D.cases.collected) + ' in all: a further ' + fmt(D.cases.held_unverified) + ' allegations, most from anonymous social media posts, are held but not published because we could not verify them, and ' +
+	fmt(D.cases.held_unlinked) + ' more are held until a working linked source is added.';
+hbars('c-status', D.cases.status, 'cases');
+hbars('c-patterns', D.cases.patterns, 'cases');
+hbars('c-company', D.cases.top_companies, 'cases');
+hbars('c-jur', D.cases.jurisdiction, 'cases');
+
+// ---- the industry
+hbars('c-agency-country', D.agency_country.map(function (c) { return [c.country, c.n]; }), 'agencies');
+$('agency-note').textContent = fmt(D.fmdb_agencies) + ' agencies in ' + fmt(D.agency_countries) + ' countries. The ten with the most are shown.';
+hbars('c-nationality', D.model_nationality.map(function (c) { return [c.nationality, c.n]; }), 'models');
+$('nat-note').textContent = fmt(D.models.n) + ' models appear on agency rosters: ' + fmt(D.models.women) + ' women and ' + fmt(D.models.men) + ' men. Nationality is not recorded for ' + fmt(D.models.no_nationality) + ' of them. The ten most common are shown.';
+hbars('c-model-agencies', D.model_agencies.map(function (c) { return [c.bucket, c.n]; }), 'models');
+
+// ---- data sources
+var SRC = {}; D.sources.forEach(function (x) { SRC[x.system] = x; });
+var when = function (k) { return SRC[k] && SRC[k].retrieved ? ' Retrieved ' + SRC[k].retrieved + '.' : ''; };
+[
+	['GDELT news headlines', 'The GDELT Project\'s index of world news: headlines, outlets and the places and names found in each article, since September 2019.', 'The news incidents: the counts by year, type, country and outlet.'],
+	['Headline labels', 'Labels written for this project against three rubrics (kept in the repository under data/incidents/labels): whether a headline is an incident, how fashion is involved, whether the harm is tied to the industry, and how far each outlet reaches.', 'Deciding which articles count, the "tied to the industry" split and the outlet reach.'],
+	['Fashion Watch research cases', 'Cases collected by hand by the team from news coverage and court records, each with a linked source.', 'The research case charts. Only published cases are counted.'],
+	['Public model directory', 'A public online directory of modeling agencies and the models on their rosters. Several sites publish the same kind of listing.' + when('fmdb'), 'The industry section, and the list of agency names searched in the Epstein files.'],
+	['Epstein files compilation', 'rhowardstone/Epstein-research-data: a community compilation of the Department of Justice, House Oversight and FBI Vault releases. It is not published by the Department of Justice.' + when('doj'), 'The agencies and the Epstein files section.'],
+	['Natural Earth', 'Public-domain country outlines.', 'The world map.']
+].forEach(function (r) { $('sources').append(el('tr', {}, r.map(function (c) { return el('td', {}, [c]); }))); });
+
+// ---- agencies
+hbars('c-top', D.profiles.top.map(function (p) { return [p.agency_name, p.documents_naming]; }), 'documents');
+hbars('c-types', Object.keys(D.profiles.by_type).map(function (k) { return [TYPES[k], D.profiles.by_type[k]]; }).sort(function (a, b) { return b[1] - a[1]; }), 'documents');
+(function () {
+	var toggle = document.querySelector('.mobile-nav-toggle'), nav = document.querySelector('.top-nav-bar');
+	if (toggle && nav) toggle.addEventListener('click', function () {
+		var open = nav.getAttribute('data-visible') === 'true';
+		nav.setAttribute('data-visible', String(!open)); toggle.setAttribute('aria-expanded', String(!open));
+	});
+})();
+</script>
+</body>
+</html>

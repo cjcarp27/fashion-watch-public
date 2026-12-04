@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en-us">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Fashion Watch - Exploitation and Abuse in the Fashion Industry</title>
+	<meta name="description" content="Fashion Watch is a database of exploitation and abuse incidents in the fashion industry, covering modeling agencies, photographers, designers, fashion houses and retail brands.">
+
+	<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+	<link href="static/common.css" rel="stylesheet">
+	<link href="static/fashion-watch.css" rel="stylesheet">
+	<script>document.documentElement.classList.remove('no-js');</script>
+</head>
+<body class="">
+<a href="#title" class="skip-link">Skip to content</a>
+<header class="header">
+	<div class="header__title-wrapper">
+		<a class="site-title-link text-link" href="index.html">
+			Fashion Watch
+		</a>
+	</div>
+	<button class="mobile-nav-toggle" aria-controls="primary-navigation" aria-expanded="false">
+		<span class="sr-only">Menu</span>
+	</button>
+	<nav class="top-nav-bar" data-visible="false">
+		<ul id="primary-navigation" class="primary-navigation">
+			<li>
+				<a href="all-incidents.html" class="text-link ">
+					Incidents Database
+					<span>Go to the page →</span>
+				</a>
+			</li>
+			<li>
+				<a href="metrics.html" class="text-link ">
+					Metrics
+					<span>Go to the page →</span>
+				</a>
+			</li>
+			<li>
+				<a href="about.html" class="text-link ">
+					About
+					<span>Go to the page →</span>
+				</a>
+			</li>
+		</ul>
+	</nav>
+</header>
+
+<main>
+	<h1 class="page-title" id="title">
+		Fashion Watch Tracker
+	</h1>
+
+	<div class="search-block">
+		<div class="search-block-all-btn">
+			<a href="all-incidents.html" class="btn btn-primary btn-block">Go to incidents database</a>
+		</div>
+		<div class="search-block-search-bar">
+			<div class="search-bar">
+				<form class="search-form" action="all-incidents.html" method="get">
+					<label for="primary-search-bar" class="sr-only">Search incidents by text</label>
+					<input id="primary-search-bar" placeholder="Search incidents" spellcheck="false" autocomplete="off" class="text-field--search-bar" type="search" name="search">
+					<button type="submit" class="btn btn-ghost search-button" value="Search">Search</button>
+				</form>
+			</div>
+		</div>
+	</div>
+
+	<div class="site-summary">
+		<p>A database of exploitation and abuse incidents in the fashion industry. The Tracker documents incidents around the world, involving modeling agencies, photographers, designers, fashion houses and retail brands.</p>
+	</div>
+
+	<section class="homepage-section">
+		<div class="homepage-section-inner">
+			<div class="fw-tiles fw-tiles--home" data-tiles></div>
+			<div class="homepage-section-actions">
+				<a href="metrics.html" class="btn btn-primary">Go to Metrics</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="homepage-section">
+		<div class="homepage-section-inner">
+			<h2 class="homepage-section-header">Featured Incidents</h2>
+			<p class="homepage-section-paragraph">Cases from Fashion Watch's own research, collected and checked by hand: the best-documented case for each brand or agency with more than one. Click a case to open its full profile. An allegation is not a finding of guilt.</p>
+			<ol id="featured-incidents-carousel" data-research="featured" class="article-carousel__items article-carousel__items--flex">
+				<li class="incidents-status">Loading incidents…</li>
+			</ol>
+			<div class="article-carousel__scroller article-carousel__scroller--visible" role="scroller" data-articles="featured-incidents-carousel">
+				<button class="article-carousel__scroller--button article-carousel__scroller--button-prev" disabled="disabled" aria-label="Previous">
+					<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2"/></svg>
+				</button>
+				<button class="article-carousel__scroller--button article-carousel__scroller--button-next" aria-label="Next">
+					<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2"/></svg>
+				</button>
+			</div>
+			<div class="homepage-section-actions">
+				<a href="all-incidents.html" class="btn btn-primary">Go to Incidents Database</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="homepage-section homepage-section--gray">
+		<div class="homepage-section-inner">
+			<h2 class="homepage-section-header">Browse Incidents by Category</h2>
+			<p class="homepage-section-paragraph">Incidents reported in the news, by type. Each button opens the Incidents Database with that filter applied. One incident can have several types.</p>
+			<div class="categories-block" data-categories>
+				<a href="all-incidents.html?category=industry_tied" class="btn btn-secondary categories-block--item">
+					<span class="category category-industry_tied">Tied to the Industry</span>
+				</a>
+				<a href="all-incidents.html?category=sexual_assault" class="btn btn-secondary categories-block--item">
+					<span class="category category-sexual_assault">Sexual Assault</span>
+				</a>
+				<a href="all-incidents.html?category=sexual_harassment" class="btn btn-secondary categories-block--item">
+					<span class="category category-sexual_harassment">Sexual Harassment</span>
+				</a>
+				<a href="all-incidents.html?category=trafficking" class="btn btn-secondary categories-block--item">
+					<span class="category category-trafficking">Trafficking / Exploitation</span>
+				</a>
+				<a href="all-incidents.html?category=labor_abuse" class="btn btn-secondary categories-block--item">
+					<span class="category category-labor_abuse">Labor Abuse</span>
+				</a>
+				<a href="all-incidents.html?category=other_abuse" class="btn btn-secondary categories-block--item">
+					<span class="category category-other_abuse">Other Abuse</span>
+				</a>
+				<a href="all-incidents.html?category=minor" class="btn btn-secondary categories-block--item">
+					<span class="category category-minor">Abuse of a Minor</span>
+				</a>
+				<a href="all-incidents.html?category=criminal_charge" class="btn btn-secondary categories-block--item">
+					<span class="category category-criminal_charge">Criminal Charge</span>
+				</a>
+				<a href="all-incidents.html?category=civil_lawsuit" class="btn btn-secondary categories-block--item">
+					<span class="category category-civil_lawsuit">Civil Lawsuit</span>
+				</a>
+				<a href="all-incidents.html?category=other_incident" class="btn btn-secondary categories-block--item">
+					<span class="category category-other_incident">Other Incident</span>
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="homepage-section">
+		<div class="homepage-section-inner">
+			<h2 class="homepage-section-header">Recent Incidents</h2>
+			<p class="homepage-section-paragraph">The latest stories carried by at least two outlets. Collected automatically from news headlines and not yet reviewed. Each card links to the original article.</p>
+			<ul data-incidents="recent" class="article-carousel__items">
+				<li class="incidents-status">Loading incidents…</li>
+			</ul>
+			<div class="homepage-section-actions">
+				<a href="all-incidents.html" class="btn btn-primary">Go to Incidents Database</a>
+			</div>
+		</div>
+	</section>
+</main>
+
+<footer>
+	<section class="footer-info">
+		<div class="footer-info--inner">
+			<div class="footer-info__body">
+				<p>Fashion Watch is an independent research project documenting sexual assault, harassment and exploitation in the fashion industry.</p>
+				<p>Site design and stylesheet adapted from the U.S. Press Freedom Tracker by Freedom of the Press Foundation, used under the GNU AGPL 3.0. Fashion Watch is not affiliated with or endorsed by the Tracker.</p>
+			</div>
+			<nav class="footer-info__nav" aria-label="Footer links">
+				<ul class="footer-info__nav-list">
+					<li class="footer-info__nav-item ">
+						<a class="footer-info__nav-link" href="about.html">
+							About
+						</a>
+					</li>
+					<li class="footer-info__nav-item ">
+						<a class="footer-info__nav-link" href="mailto:fashionwatchtracker@proton.me">
+							Contact: fashionwatchtracker@proton.me
+						</a>
+					</li>
+					<li class="footer-info__nav-item ">
+						<a class="footer-info__nav-link" href="https://github.com/cjcarp27/fashion-watch-public">
+							Source code
+						</a>
+					</li>
+				</ul>
+			</nav>
+		</div>
+	</section>
+</footer>
+
+<script>
+(function () {
+	// Mobile nav toggle
+	var toggle = document.querySelector('.mobile-nav-toggle');
+	var nav = document.querySelector('.top-nav-bar');
+	if (toggle && nav) {
+		toggle.addEventListener('click', function () {
+			var open = nav.getAttribute('data-visible') === 'true';
+			nav.setAttribute('data-visible', open ? 'false' : 'true');
+			toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+		});
+	}
+
+	// Collapsible incident cards (Recent Incidents)
+	document.querySelectorAll('.incident-card-collapsible__toggle-button').forEach(function (btn) {
+		btn.addEventListener('click', function () {
+			var card = btn.closest('.incident-card-collapsible');
+			var isClosed = card.classList.contains('closed');
+			card.classList.toggle('closed', !isClosed);
+			card.classList.toggle('open', isClosed);
+			btn.setAttribute('aria-expanded', isClosed ? 'true' : 'false');
+			btn.querySelector('.incident-card-collapsible__toggle-button-text').textContent = isClosed ? 'Show Less' : 'Show More';
+		});
+	});
+
+	// Carousel scroll buttons
+	document.querySelectorAll('.article-carousel__scroller').forEach(function (scroller) {
+		var list = document.getElementById(scroller.getAttribute('data-articles'));
+		if (!list) return;
+		var prev = scroller.querySelector('.article-carousel__scroller--button-prev');
+		var next = scroller.querySelector('.article-carousel__scroller--button-next');
+		function update() {
+			prev.disabled = list.scrollLeft <= 0;
+			next.disabled = list.scrollLeft + list.clientWidth >= list.scrollWidth - 1;
+		}
+		prev.addEventListener('click', function () { list.scrollBy({ left: -list.clientWidth, behavior: 'smooth' }); });
+		next.addEventListener('click', function () { list.scrollBy({ left: list.clientWidth, behavior: 'smooth' }); });
+		list.addEventListener('scroll', update);
+		window.addEventListener('resize', update);
+		update();
+	});
+
+	// Chart filter buttons (visual state only until BigQuery is wired up)
+	document.querySelectorAll('.hp-filter-row').forEach(function (row) {
+		row.querySelectorAll('.btn-bordered[aria-pressed]').forEach(function (btn) {
+			btn.addEventListener('click', function () {
+				row.querySelectorAll('.btn-bordered[aria-pressed]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+				btn.setAttribute('aria-pressed', 'true');
+			});
+		});
+	});
+})();
+</script>
+<script src="static/research.js"></script>
+<script>FWResearch.featured(document.querySelector('[data-research="featured"]'));</script>
+<script src="static/incidents.js"></script>
+</body>
+</html>
