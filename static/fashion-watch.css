@@ -163,3 +163,11 @@ img.card-image{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;margin
 .fw-prose p{max-width:46rem;margin:0 0 1rem;line-height:1.55}
 .fw-prose__lede{font-size:1.5rem;line-height:1.4 !important;max-width:52rem !important;margin-bottom:1.5rem !important}
 .fw-prose a{color:inherit}
+/* Phones: the category buttons line up in two equal columns (one on very narrow screens) */
+@media (max-width:768px){
+	.homepage-section--gray .categories-block{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);justify-content:stretch;padding:3px 0 0 3px}
+	.homepage-section--gray .categories-block--item{display:flex;align-items:center;justify-content:flex-start;text-align:left;padding:.75rem;font-size:.875rem;line-height:1.25;white-space:normal}
+}
+@media (max-width:400px){
+	.homepage-section--gray .categories-block{grid-template-columns:minmax(0,1fr)}
+}
